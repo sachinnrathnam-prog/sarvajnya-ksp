@@ -1,7 +1,8 @@
 import React from 'react';
 import { 
   Languages, LogOut, MessageSquare, 
-  GitFork, MapPin, TrendingUp, BarChart2, CheckCircle2, User
+  GitFork, MapPin, TrendingUp, BarChart2, CheckCircle2, User,
+  Sun, Moon
 } from 'lucide-react';
 import type { Language, UserProfile, UserRole } from '../types';
 import { PRESET_OFFICERS, FIR_RECORDS } from '../data/kspDatabase';
@@ -15,6 +16,8 @@ interface HeaderProps {
   onLogout: () => void;
   activeTab: string;
   setActiveTab: (tab: string) => void;
+  theme?: 'dark' | 'light';
+  onThemeToggle?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -26,6 +29,8 @@ export const Header: React.FC<HeaderProps> = ({
   onLogout,
   activeTab,
   setActiveTab,
+  theme = 'dark',
+  onThemeToggle,
 }) => {
   const isKn = language === 'kn';
   const totalFirCount = FIR_RECORDS.length;
@@ -86,6 +91,21 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* ── Right Controls ── */}
         <div className="flex items-center gap-2 shrink-0">
+          {/* Theme Toggle */}
+          {onThemeToggle && (
+            <button
+              onClick={onThemeToggle}
+              className="btn-ghost !p-2"
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-4 h-4 text-orange-400" strokeWidth={1.8} />
+              ) : (
+                <Moon className="w-4 h-4 text-blue-500" strokeWidth={1.8} />
+              )}
+            </button>
+          )}
+
           {/* Language Toggle */}
           <button
             onClick={onLanguageToggle}

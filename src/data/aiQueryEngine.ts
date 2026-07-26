@@ -154,7 +154,7 @@ export function processUserQuery(query: string, _currentLang: 'en' | 'kn'): Chat
         'Centrality threat score calculated at 94/100.',
       ],
       reasoningStepsKn: [
-        'ಕೋರಮಂಗಲ ಮತ್ತು ಮೈಸೂರು ಭಾಗದ ಕನ್ನಗಳವು ತಂಡದ ಸುಳಿವನ್ನು ಗುರುತಿಸಲಾಗಿದೆ.',
+        'ಕೋರಮಂಗಲ ಮತ್ತು ಮೈಸೂರು ಭಾಗದ ಕಳವು ತಂಡದ ಸುಳಿವನ್ನು ಗುರುತಿಸಲಾಗಿದೆ.',
         'ಬ್ಲೇಡ್ ಮಂಜ ಮತ್ತು ಪಿಸ್ಟನ್ ಸಿದ್ಧನ ನಡುವೆ ಇರುವ ಅಪರಾಧ ನಂಟನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲಾಗಿದೆ.',
         '೪.೫ ಲಕ್ಷ ರೂ. ಕದ್ದ ಬಂಗಾರ ಮಾರಾಟದ ವಹಿವಾಟು ಹಾಗೂ ಫೋನ್ ಸಂಪರ್ಕ ಪತ್ತೆಯಾಗಿದೆ.',
         'ಅಪರಾಧ ಜಾಲದ ಪ್ರಮುಖ ನಾಯಕನ ಅಪಾಯದ ಮಟ್ಟ ೯೪/೧೦೦ ಆಗಿದೆ.',
@@ -257,7 +257,7 @@ export function processUserQuery(query: string, _currentLang: 'en' | 'kn'): Chat
       id: 'MSG-' + Date.now(),
       sender: 'sarvajnya',
       textEng: `${getHumanGreeting(false)}\n\nHere is a critical proactive alert for tonight's shift (**ALT-2026-081**):\n\nOur predictive crime forecaster indicates an **89% probability spike** for night house-breaking in **Bengaluru (HSR Layout Sector 1 to Koramangala 4th Block)** and **Hubballi (Suburban Bus Stand)** within the next 72 hours, specifically between **01:00 AM and 04:30 AM**.\n\n**Actionable Advice**: Please deploy Cobra motorcycle beat teams along 80ft Road and set up random vehicle checkposts near entry junctions. This proactive step can prevent a major theft attempt.`,
-      textKn: `${getHumanGreeting(true)}\n\nಇಂದಿನ ರಾತ್ರಿ ಕಾವಲು ಪಡೆಗಾಗಿ ಅತ್ಯಂತ ಪ್ರಮುಖ ಮುನ್ನೆಚ್ಚರಿಕೆ ಸಂದೇಶ ಇಲ್ಲಿದೆ (**ALT-2026-081**):\n\nನಮ್ಮ ಮುನ್ಸೂಚನಾ ವಿಭಾಗದ ಲೆಕ್ಕಾಚಾರದಂತೆ, ಮುಂದಿನ ೭೨ ಗಂಟೆಗಳಲ್ಲಿ (ವಿಶೇಷವಾಗಿ ರಾತ್ರಿ ೧:೦೦ ರಿಂದ ೪:೩೦ ರ ನಡುವೆ) **ಬೆಂಗಳೂರಿನ ಎಚ್‌ಎಸ್‌ಆರ್ ಲೇಔಟ್, ಕೋರಮಂಗಲ** ಹಾಗೂ **ಹುಬ್ಬಳ್ಳಿ ಉಪನಗರ** ಭಾಗದಲ್ಲಿ ರಾತ್ರಿ ಮನೆ ಕನ್ನಗಳವು ನಡೆಯುವ **೮೯% ಆತಂಕವಿದೆ**.\n\n**ನಾವು ಮಾಡಬೇಕಾದ ಕಾರ್ಯ**: ೮೦ ಅಡಿ ರಸ್ತೆಯಲ್ಲಿ ರಾತ್ರಿ ೩ ಬೈಕ್ ತಪಾಸಣೆ ಪಡೆ ನಿಯೋಜಿಸಿ ಹಾಗೂ ಮುಖ್ಯ ರಸ್ತೆಗಳಲ್ಲಿ ವಾಹನ ತಪಾಸಣೆ ನಡೆಸಿ. ಇದರಿಂದ ಕಳವು ಪ್ರಯತ್ನವನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ತಡೆಯಬಹುದು.`,
+      textKn: `${getHumanGreeting(true)}\n\nಇಂದಿನ ರಾತ್ರಿ ಕಾವಲು ಪಡೆಗಾಗಿ ಅತ್ಯಂತ ಪ್ರಮುಖ ಮುನ್ನೆಚ್ಚರಿಕೆ ಸಂದೇಶ ಇಲ್ಲಿದೆ (**ALT-2026-081**):\n\nನಮ್ಮ ಮುನ್ಸೂಚನಾ ವಿಭಾಗದ ಲೆಕ್ಕಾಚಾರದಂತೆ, ಮುಂದಿನ ೭೨ ಗಂಟೆಗಳಲ್ಲಿ (ವಿಶೇಷವಾಗಿ ರಾತ್ರಿ ೧:೦೦ ರಿಂದ ೪:೩೦ ರ ನಡುವೆ) **ಬೆಂಗಳೂರಿನ ಎಚ್‌ಎಸ್‌ಆರ್ ಲೇಔಟ್, ಕೋರಮಂಗಲ** ಹಾಗೂ **ಹುಬ್ಬಳ್ಳಿ ಉಪನಗರ** ಭಾಗದಲ್ಲಿ ರಾತ್ರಿ ಮನೆ ಕಳವು ನಡೆಯುವ **೮೯% ಆತಂಕವಿದೆ**.\n\n**ನಾವು ಮಾಡಬೇಕಾದ ಕಾರ್ಯ**: ೮೦ ಅಡಿ ರಸ್ತೆಯಲ್ಲಿ ರಾತ್ರಿ ೩ ಬೈಕ್ ತಪಾಸಣೆ ಪಡೆ ನಿಯೋಜಿಸಿ ಹಾಗೂ ಮುಖ್ಯ ರಸ್ತೆಗಳಲ್ಲಿ ವಾಹನ ತಪಾಸಣೆ ನಡೆಸಿ. ಇದರಿಂದ ಕಳವು ಪ್ರಯತ್ನವನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ತಡೆಯಬಹುದು.`,
       timestamp,
       xaiAudit: xai,
       suggestedActions: [{

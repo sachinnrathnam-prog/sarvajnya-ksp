@@ -80,6 +80,41 @@
     --space-12: 48px;
   }
 
+  /* ── Light Mode Tokens ── */
+  html.light {
+    --surface-base: #f0f2f5;
+    --surface-raised: #ffffff;
+    --surface-overlay: #fdfdfd;
+    --surface-elevated: #fafafa;
+    --surface-subtle: #e4e4e7;
+
+    --border-default: rgba(0, 0, 0, 0.08);
+    --border-subtle: rgba(0, 0, 0, 0.04);
+    --border-hover: rgba(0, 0, 0, 0.15);
+    --border-active: rgba(0, 0, 0, 0.22);
+
+    --text-primary: #111116;
+    --text-secondary: #4a4a5c;
+    --text-tertiary: #6b6b7d;
+    --text-disabled: #9b9baa;
+
+    --accent: #b28c38;
+    --accent-light: #c8a44e;
+    --accent-muted: rgba(200, 164, 78, 0.15);
+    --accent-subtle: rgba(200, 164, 78, 0.08);
+
+    --semantic-danger-muted: rgba(229, 77, 77, 0.12);
+    --semantic-success-muted: rgba(62, 201, 122, 0.12);
+    --semantic-info-muted: rgba(91, 155, 245, 0.12);
+    --semantic-warning-muted: rgba(229, 168, 77, 0.12);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+    --shadow-xl: 0 16px 64px rgba(0, 0, 0, 0.15);
+    --shadow-glow: 0 0 48px rgba(200, 164, 78, 0.15);
+  }
+
   /* ── Global Reset & Base ── */
   *, *::before, *::after {
     box-sizing: border-box;

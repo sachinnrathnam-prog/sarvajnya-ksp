@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import React from 'react';
 import { Header } from './components/Header';
 import { LoginPage } from './components/LoginPage';
 import { ConversationalCopilot } from './components/ConversationalCopilot';
@@ -18,6 +19,16 @@ export function App() {
   const [activeTab, setActiveTab] = useState<string>('copilot');
   const [selectedSuspectId, setSelectedSuspectId] = useState<string | undefined>('SUS-001');
   const [isAuditModalOpen, setIsAuditModalOpen] = useState<boolean>(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+
+  // Apply theme to document
+  React.useEffect(() => {
+    if (theme === 'light') {
+      document.documentElement.classList.add('light');
+    } else {
+      document.documentElement.classList.remove('light');
+    }
+  }, [theme]);
 
   // Initial welcome message thread
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -32,7 +43,7 @@ export function App() {
         id: 'MSG-INIT-01',
         sender: 'sarvajnya',
         textEng: `Namaskara Investigator ${user.name} (${user.badgeNumber}). I am **Sarvajnya (ಸರ್ವಜ್ಞ)**, your intelligent crime copilot for the Karnataka State Police Crime Records Bureau (SCRB).\n\nI analyze real-time FIRs, gang syndicates, and spatial hotspots across 1,100+ police stations. Ask me questions in **English** or **Ellara Kannada (ಎಲ್ಲರ ಕನ್ನಡ)** using text or voice.`,
-        textKn: `ನಮಸ್ಕಾರ ತನಿಖಾಧಿಕಾರಿ ${user.name} (${user.badgeNumber}) ಅವರೇ. ನಾನು **ಸರ್ವಜ್ಞ AI**, ಕರ್ನಾಟಕ ರಾಜ್ಯ ಪೋಲಿಸ್ ಅಪರಾಧ ವಿಭಾಗದ (SCRB) ನಿಮ್ಮ ತನಿಖಾ ಸಹಾಯಕಿ.\n\nರಾಜ್ಯದ ೧೧೦೦ಕ್ಕೂ ಹೆಚ್ಚು ಪೋಲಿಸ್ ಠಾಣೆಗಳ ದೂರು ದಾಖಲೆಗಳು, ಕನ್ನಗಳವು, ಸರಗಳ್ಳತನ ಹಾಗೂ ಅಪರಾಧ ಜಾಲವನ್ನು ವಿಶ್ಲೇಷಿಸಿ ಮಾಹಿತಿ ನೀಡುತ್ತೇನೆ. ಸರಳ **ಎಲ್ಲರ ಕನ್ನಡ** ಅಥವಾ **ಇಂಗ್ಲಿಷ್** ಭಾಷೆಯಲ್ಲಿ ಧ್ವನಿ ಅಥವಾ ಬರಹದ ಮೂಲಕ ಕೇಳಿ.`,
+        textKn: `ನಮಸ್ಕಾರ ತನಿಖಾಧಿಕಾರಿ ${user.name} (${user.badgeNumber}) ಅವರೇ. ನಾನು **ಸರ್ವಜ್ಞ AI**, ಕರ್ನಾಟಕ ರಾಜ್ಯ ಪೋಲಿಸ್ ಅಪರಾಧ ವಿಭಾಗದ (SCRB) ನಿಮ್ಮ ತನಿಖಾ ಸಹಾಯಕಿ.\n\nರಾಜ್ಯದ ೧೧೦೦ಕ್ಕೂ ಹೆಚ್ಚು ಪೋಲಿಸ್ ಠಾಣೆಗಳ ದೂರು ದಾಖಲೆಗಳು, ಕಳವು, ಸರಗಳ್ಳತನ ಹಾಗೂ ಅಪರಾಧ ಜಾಲವನ್ನು ವಿಶ್ಲೇಷಿಸಿ ಮಾಹಿತಿ ನೀಡುತ್ತೇನೆ. ಸರಳ **ಎಲ್ಲರ ಕನ್ನಡ** ಅಥವಾ **ಇಂಗ್ಲಿಷ್** ಭಾಷೆಯಲ್ಲಿ ಧ್ವನಿ ಅಥವಾ ಬರಹದ ಮೂಲಕ ಕೇಳಿ.`,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         xaiAudit: {
           queryPlan: `OFFICER_SESSION_INIT(Badge=${user.badgeNumber}, Role=${user.role})`,
@@ -110,6 +121,8 @@ export function App() {
         onLogout={handleLogout}
         activeTab={activeTab}
         setActiveTab={setActiveTab}
+        theme={theme}
+        onThemeToggle={() => setTheme(prev => prev === 'dark' ? 'light' : 'dark')}
       />
 
       {/* Main Workspace Render */}
@@ -130,10 +143,11 @@ export function App() {
             language={language}
             currentUser={currentUser}
             selectedSuspectId={selectedSuspectId}
+            theme={theme}
           />
         )}
 
-        {activeTab === 'map' && <SpatialHotspotMap language={language} />}
+        {activeTab === 'map' && <SpatialHotspotMap language={language} theme={theme} />}
 
         {activeTab === 'prediction' && <PredictiveAnalytics language={language} />}
 

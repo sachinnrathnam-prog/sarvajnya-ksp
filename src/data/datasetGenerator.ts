@@ -21,7 +21,13 @@ export class KarnatakaStationsData {
       { id: 'STN-UDP-01', code: 'KSP-UDP-TWN', nameEng: 'Udupi Town Police Station', nameKn: 'ಉಡುಪಿ ನಗರ ಪೋಲಿಸ್ ಠಾಣೆ', districtEng: 'Udupi', districtKn: 'ಉಡುಪಿ', lat: 13.3409, lng: 74.7421, activeCases: 140, riskScore: 55, topCrimeType: 'Temple Property Theft' },
       { id: 'STN-SHM-01', code: 'KSP-SHM-DOD', nameEng: 'Doddapet Police Station', nameKn: 'ದೊಡ್ಡಪೇಟೆ ಪೋಲಿಸ್ ಠಾಣೆ', districtEng: 'Shivamogga', districtKn: 'ಶಿವಮೊಗ್ಗ', lat: 13.9299, lng: 75.5681, activeCases: 210, riskScore: 73, topCrimeType: 'Timber Smuggling' },
       { id: 'STN-BAL-01', code: 'KSP-BAL-BRG', nameEng: 'Brucepet Police Station', nameKn: 'ಬ್ರೂಸ್‌ಪೇಟೆ ಪೋಲಿಸ್ ಠಾಣೆ', districtEng: 'Ballari', districtKn: 'ಬಳ್ಳಾರಿ', lat: 15.1394, lng: 76.9214, activeCases: 230, riskScore: 77, topCrimeType: 'Mining Truck Hijack' },
-    ];
+    ].map(s => ({
+      ...s,
+      stationInspector: `Insp. ${['Ramesh N.', 'Praveen K.', 'Sunil Gowda', 'Ravi Shetty', 'Mahantesh Patil', 'Anil Kumar'][Math.floor(Math.random() * 6)]}`,
+      contactNumber: `080-2294-${Math.floor(1000 + Math.random() * 9000)}`,
+      officersCount: Math.floor(40 + Math.random() * 80),
+      vehicleCount: Math.floor(5 + Math.random() * 15)
+    }));
   }
 }
 
@@ -30,7 +36,7 @@ export function generate1500FirRecords(): FIRRecord[] {
   const stations = KarnatakaStationsData.getStations();
 
   const crimeTypes = [
-    { eng: 'Night House Breaking & Burglary', kn: 'ರಾತ್ರಿ ಕನ್ನಗಳವು ಹಾಗೂ ಕಳವು', bns: 'BNS 305, BNS 311' },
+    { eng: 'Night House Breaking & Burglary', kn: 'ರಾತ್ರಿ ಕಳವು', bns: 'BNS 305, BNS 311' },
     { eng: 'Gold Chain Snatching on Bike', kn: 'ಬೈಕ್‌ನಲ್ಲಿ ಚಿನ್ನದ ಸರಗಳ್ಳತನ', bns: 'BNS 304' },
     { eng: 'Cyber Bank APK Fraud & Phishing', kn: 'ಮೊಬೈಲ್ ಆ್ಯಪ್ ಮೂಲಕ ಬ್ಯಾಂಕ್ ಹಣ ವಂಚನೆ', bns: 'BNS 318(4), IT Act 66D' },
     { eng: 'Two-Wheeler & Luxury Car Theft', kn: 'ದ್ವಿಚಕ್ರ ವಾಹನ ಹಾಗೂ ಕಾರು ಕಳ್ಳತನ', bns: 'BNS 303(2)' },
@@ -79,7 +85,7 @@ export function generate1500FirRecords(): FIRRecord[] {
   ];
 
   const records: FIRRecord[] = [];
-  const TOTAL_RECORDS = 1520; // 1500+ records
+  const TOTAL_RECORDS = 2000; // 2000+ records
 
   for (let i = 1; i <= TOTAL_RECORDS; i++) {
     const station = stations[i % stations.length];
@@ -808,6 +814,42 @@ export function generateSuspectNodes(): SuspectNode[] {
       vehicleDetails: { vehicleType: 'Cab', makeModelYear: 'Ola/Uber', color: 'Unknown', licensePlate: 'Unknown', bodyCondition: 'N/A', parkedLocation: 'N/A', escapeDirection: 'Unknown' },
     }
   ];
+
+  const additionalNames = ['Kumar', 'Shivakumar', 'Ramesh', 'Harish', 'Sunil', 'Karthik', 'Mohammad', 'Imran', 'Saleem', 'Ravi', 'Manoj', 'Suresh', 'Pramod', 'Vinay', 'Chethan', 'Lokesh', 'Darshan', 'Girish', 'Anil', 'Pradeep'];
+  const additionalAliases = ['Kulla', 'Jinke', 'Kari', 'Bonda', 'Don', 'Psycho', 'Auto', 'Meter', 'Blade', 'Kuduka', 'CD', 'Cable', 'Hacker', 'SIM', 'Link', 'Spam', 'OTP', 'Bot', 'Wire', 'Drop'];
+
+  // Generate 20 more operatives
+  for (let i = 12; i <= 31; i++) {
+    const isGaruda = i % 2 === 0;
+    const name = additionalNames[i - 12];
+    const alias = additionalAliases[i - 12];
+    
+    suspects.push({
+      id: `SUS-0${i}`,
+      name: `${name} @ "${alias}"`,
+      alias: alias,
+      age: 20 + (i % 15),
+      gender: 'Male',
+      gang: isGaruda ? 'Garuda City Syndicate' : 'Cyber-Phish Network',
+      modusOperandiEng: isGaruda ? 'Street level extortion and petty theft' : 'Data entry and call center mule',
+      modusOperandiKn: isGaruda ? 'ಬೀದಿ ಮಟ್ಟದ ಸುಲಿಗೆ' : 'ಕಾಲ್ ಸೆಂಟರ್ ಕೆಲಸ',
+      phone: `+91 99000 ${String(1000 + i)}`,
+      aadhaar: `XXXX-XXXX-${String(1000 + i)}`,
+      firs: [`FIR-2026-BLR-0${String(100 + i)}`],
+      riskScore: 50 + (i % 30),
+      status: i % 3 === 0 ? 'WANTED' : 'UNDER_SURVEILLANCE',
+      lastSeenLocation: 'Unknown',
+      incidentContext: null as any,
+      physicalProfile: { raceEthnicity: 'Indian', height: 'Unknown', weight: 'Unknown', build: 'Average' },
+      headAndFace: { hair: 'Unknown', forehead: 'Unknown', eyes: 'Unknown', eyebrows: 'Unknown', nose: 'Unknown', cheeks: 'Unknown', mouthAndLips: 'Unknown', chinAndJaw: 'Unknown', ears: 'Unknown', facialHair: 'Unknown', complexion: 'Unknown' },
+      distinguishingMarks: { scars: 'None', birthmarks: 'None', tattoos: 'None', deformities: 'None', otherCharacteristics: 'None' },
+      clothingAndAccessories: { headwear: 'None', upperClothing: 'Unknown', lowerClothing: 'Unknown', footwear: 'Unknown', outerwear: 'None', accessories: 'None', jewelry: 'None', oddities: 'None' },
+      behaviorAndMannerisms: { gait: 'Unknown', dominantHand: 'Unknown', voice: 'Unknown', speech: 'Unknown', demeanor: 'Unknown' },
+      weaponsAndTools: { weaponType: 'Unknown', carryMethod: 'Unknown', handUsed: 'Unknown', threatsSpoken: 'None' },
+      vehicleDetails: { vehicleType: 'Unknown', makeModelYear: 'Unknown', color: 'Unknown', licensePlate: 'Unknown', bodyCondition: 'Unknown', parkedLocation: 'Unknown', escapeDirection: 'Unknown' }
+    });
+  }
+
   return suspects.map(s => ({
     ...s,
     firs: s.firs || [],

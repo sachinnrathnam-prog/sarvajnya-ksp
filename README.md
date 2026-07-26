@@ -1,32 +1,58 @@
-# React + TypeScript + Vite
+# Sarvajnya (ಸರ್ವಜ್ಞ) - Police AI Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Sarvajnya is an advanced, AI-powered intelligence and forensic analysis platform built for the Karnataka State Police (KSP). It accelerates criminal investigations by bridging the gap between raw data and actionable intelligence, empowering officers to make rapid, data-driven decisions.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Conversational AI Copilot**: A bilingual (English & Kannada) chat interface that translates complex investigative queries into real-time insights, suspect profiles, and predictive alerts.
+- **Forensic Network Visualizer**: Interactive, physics-based graph visualization to uncover hidden connections between suspects, gangs, financial transactions, and events.
+- **Geospatial Hotspot Map**: Dynamic mapping of crime incidents using CartoDB layers, featuring localized intelligence and density mapping to predict and prevent future occurrences.
+- **Predictive Crime Analytics**: Forecasting and trend analysis dashboard to identify emerging crime syndicates and modus operandi shifts before they escalate.
+- **Automated Intelligence Dossiers**: One-click generation of comprehensive PDF suspect profiles and intelligence reports.
+- **Seamless Theme Engine**: Full support for both Dark Mode (tactical operations) and Light Mode (office environments).
 
-## React Compiler
+## 💻 Technology Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend Framework**: React 18 with TypeScript and Vite
+- **Styling**: Tailwind CSS & Lucide React Icons
+- **Data Visualization**: Recharts (Analytics), Vis-network (Graph Theory), Leaflet/React-Leaflet (Geospatial)
+- **PDF Generation**: jspdf & html2canvas
+- **State Management**: React Hooks (Context-free for modularity)
 
-## Expanding the Oxlint configuration
+## 🛠️ Setup and Execution Instructions
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+### Prerequisites
+- Node.js (v18 or higher)
+- npm or yarn
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+### Installation
+1. Clone the repository:
+   ```bash
+   git clone <YOUR_GITHUB_REPO_URL>
+   cd Sarvagnya
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Open your browser and navigate to `http://localhost:5175` (or the port specified in your terminal).
+
+### Building for Production
+To build the application for deployment:
+```bash
+npm run build
 ```
+The optimized files will be available in the `dist` directory.
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 🎯 Problem Statement Addressed
+Police officers often spend countless hours manually cross-referencing FIRs, telecom logs, and financial records across isolated databases. This data fragmentation delays investigations and allows organized crime syndicates to operate undetected.
+
+## 🌍 Proposed Impact and Use Case
+Sarvajnya eliminates data silos by providing an integrated, intuitive dashboard for investigators. By allowing an officer to simply type "Show me the network for Blade Manja" in Kannada or English, the platform instantly maps out associates, previous FIRs, and financial links, reducing hours of manual forensic work into seconds. This leads to faster suspect apprehension, better resource allocation (beat mapping), and proactive crime prevention.

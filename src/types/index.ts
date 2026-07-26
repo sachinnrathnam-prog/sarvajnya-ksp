@@ -24,6 +24,12 @@ export interface PoliceStation {
   activeCases: number;
   riskScore: number; // 0 to 100
   topCrimeType: string;
+  
+  // New details
+  stationInspector: string;
+  contactNumber: string;
+  officersCount: number;
+  vehicleCount: number;
 }
 
 export interface SuspectNode {

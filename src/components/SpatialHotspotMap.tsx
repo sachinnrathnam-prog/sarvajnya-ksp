@@ -1,18 +1,25 @@
-import React, { useState } from 'react';
-import { MapContainer, TileLayer, Popup, CircleMarker } from 'react-leaflet';
-import { Navigation, Flame, Crosshair } from 'lucide-react';
+import React, { useState, useMemo } from 'react';
+import { MapContainer, TileLayer, Popup, CircleMarker, Polyline, Circle, Marker } from 'react-leaflet';
+import L from 'leaflet';
+import { Navigation, Flame, Crosshair, Radio, ShieldAlert, Activity } from 'lucide-react';
 import type { Language, PoliceStation } from '../types';
 import { KARNATAKA_POLICE_STATIONS } from '../data/kspDatabase';
 
 interface SpatialHotspotMapProps {
   language: Language;
+  theme?: 'dark' | 'light';
 }
 
-export const SpatialHotspotMap: React.FC<SpatialHotspotMapProps> = ({ language }) => {
+export const SpatialHotspotMap: React.FC<SpatialHotspotMapProps> = ({ language, theme = 'dark' }) => {
   const isKn = language === 'kn';
   const [selectedDistrict, setSelectedDistrict] = useState<string>('ALL');
   const [minRiskScore, setMinRiskScore] = useState<number>(0);
   const [activeStation, setActiveStation] = useState<PoliceStation | null>(KARNATAKA_POLICE_STATIONS[0]);
+
+  // AI Feature States
+  const [showPatrolRoute, setShowPatrolRoute] = useState(false);
+  const [showContainment, setShowContainment] = useState(false);
+  const [showLiveFeed, setShowLiveFeed] = useState(false);
 
   const districts = Array.from(new Set(KARNATAKA_POLICE_STATIONS.map((s) => s.districtEng)));
 
@@ -21,6 +28,34 @@ export const SpatialHotspotMap: React.FC<SpatialHotspotMapProps> = ({ language }
     const matchesRisk = s.riskScore >= minRiskScore;
     return matchesDistrict && matchesRisk;
   });
+
+  // Calculate shortest patrol route connecting active station to nearest 3 high-risk spots
+  const patrolRoutePositions = useMemo(() => {
+    if (!activeStation) return null;
+    const highRisk = KARNATAKA_POLICE_STATIONS.filter(s => s.riskScore > 75 && s.id !== activeStation.id);
+    const getDist = (s1: PoliceStation, s2: PoliceStation) => Math.sqrt(Math.pow(s1.lat - s2.lat, 2) + Math.pow(s1.lng - s2.lng, 2));
+    const sorted = highRisk.sort((a, b) => getDist(activeStation, a) - getDist(activeStation, b)).slice(0, 3);
+    
+    if (sorted.length === 0) return null;
+    
+    return [
+      [activeStation.lat, activeStation.lng] as [number, number],
+      ...sorted.map(s => [s.lat, s.lng] as [number, number]),
+      [activeStation.lat, activeStation.lng] as [number, number]
+    ];
+  }, [activeStation]);
+
+  const liveFeedIcon = useMemo(() => {
+    return new L.DivIcon({
+      html: `<div class="relative flex h-5 w-5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-5 w-5 bg-red-600 border-2 border-white shadow-[0_0_10px_rgba(220,38,38,0.8)]"></span>
+            </div>`,
+      className: '',
+      iconSize: [20, 20],
+      iconAnchor: [10, 10]
+    });
+  }, []);
 
   return (
     <div className="max-w-[1440px] mx-auto px-6 py-6 grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-80px)]">
@@ -80,7 +115,7 @@ export const SpatialHotspotMap: React.FC<SpatialHotspotMapProps> = ({ language }
           >
             <TileLayer
               attribution='&copy; CARTO'
-              url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+              url={theme === 'light' ? "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" : "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"}
             />
 
             {filteredStations.map((stn) => {
@@ -99,6 +134,7 @@ export const SpatialHotspotMap: React.FC<SpatialHotspotMapProps> = ({ language }
                       fillOpacity: isHigh ? 0.2 : 0.12,
                       weight: 0,
                     }}
+                    eventHandlers={{ click: () => setActiveStation(stn) }}
                   />
                   <CircleMarker
                     center={[stn.lat, stn.lng] as any}
@@ -140,6 +176,41 @@ export const SpatialHotspotMap: React.FC<SpatialHotspotMapProps> = ({ language }
                 </React.Fragment>
               );
             })}
+
+            {/* AI Patol Route Overlay */}
+            {showPatrolRoute && patrolRoutePositions && (
+              <Polyline 
+                positions={patrolRoutePositions} 
+                pathOptions={{ color: '#06b6d4', weight: 3, dashArray: '8, 8', opacity: 0.8 }} 
+              />
+            )}
+
+            {/* AI Containment Zones Overlay */}
+            {showContainment && KARNATAKA_POLICE_STATIONS.filter(s => s.riskScore >= 80).map((stn, idx) => (
+              <Circle 
+                key={`containment-${idx}`}
+                center={[stn.lat, stn.lng] as any}
+                radius={8000} // 8km containment radius
+                pathOptions={{ color: '#ef4444', fillColor: '#ef4444', fillOpacity: 0.1, weight: 1, dashArray: '4, 4' }}
+              />
+            ))}
+
+            {/* Live Feed Overlay */}
+            {showLiveFeed && activeStation && (
+              <Marker 
+                position={[activeStation.lat + 0.05, activeStation.lng + 0.05] as any}
+                icon={liveFeedIcon}
+              >
+                <Popup>
+                  <div className="p-1 min-w-[150px]">
+                    <span className="badge badge-danger mb-1 animate-pulse">LIVE SOS</span>
+                    <h4 className="font-bold text-[12px]">Armed Robbery in Progress</h4>
+                    <p className="text-[10px] text-gray-500 mt-1">Units dispatched. Est arrival: 3m</p>
+                  </div>
+                </Popup>
+              </Marker>
+            )}
+
           </MapContainer>
         </div>
 
@@ -182,6 +253,39 @@ export const SpatialHotspotMap: React.FC<SpatialHotspotMapProps> = ({ language }
               </div>
             </div>
 
+            {/* AI Intelligence Overlays */}
+            <div className="bg-[#181824] p-4 rounded-[var(--radius-xl)] border border-blue-900/30">
+              <h4 className="text-[10px] font-semibold text-blue-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                <Activity className="w-3 h-3" strokeWidth={2} />
+                <span>AI Overlays</span>
+              </h4>
+              <div className="space-y-2">
+                <label className="flex items-center justify-between p-2 rounded-lg bg-[var(--surface-base)] border border-[var(--border-default)] cursor-pointer hover:border-blue-500/50 transition-colors">
+                  <div className="flex items-center gap-2 text-[11px] text-[var(--text-secondary)] font-medium">
+                    <Navigation className="w-4 h-4 text-cyan-500" />
+                    <span>Patrol Route Opt.</span>
+                  </div>
+                  <input type="checkbox" checked={showPatrolRoute} onChange={(e) => setShowPatrolRoute(e.target.checked)} className="toggle toggle-info toggle-sm" />
+                </label>
+
+                <label className="flex items-center justify-between p-2 rounded-lg bg-[var(--surface-base)] border border-[var(--border-default)] cursor-pointer hover:border-red-500/50 transition-colors">
+                  <div className="flex items-center gap-2 text-[11px] text-[var(--text-secondary)] font-medium">
+                    <ShieldAlert className="w-4 h-4 text-red-500" />
+                    <span>Containment Zones</span>
+                  </div>
+                  <input type="checkbox" checked={showContainment} onChange={(e) => setShowContainment(e.target.checked)} className="toggle toggle-error toggle-sm" />
+                </label>
+
+                <label className="flex items-center justify-between p-2 rounded-lg bg-[var(--surface-base)] border border-[var(--border-default)] cursor-pointer hover:border-orange-500/50 transition-colors">
+                  <div className="flex items-center gap-2 text-[11px] text-[var(--text-secondary)] font-medium">
+                    <Radio className="w-4 h-4 text-orange-500" />
+                    <span>Live 112 Feed</span>
+                  </div>
+                  <input type="checkbox" checked={showLiveFeed} onChange={(e) => setShowLiveFeed(e.target.checked)} className="toggle toggle-warning toggle-sm" />
+                </label>
+              </div>
+            </div>
+
             {/* Metrics */}
             <div className="grid grid-cols-2 gap-2">
               <div className="bg-[var(--surface-base)] p-4 rounded-[var(--radius-lg)] border border-[var(--border-default)]">
@@ -191,6 +295,29 @@ export const SpatialHotspotMap: React.FC<SpatialHotspotMapProps> = ({ language }
               <div className="bg-[var(--surface-base)] p-4 rounded-[var(--radius-lg)] border border-[var(--border-default)]">
                 <span className="text-[9px] text-[var(--text-disabled)] uppercase tracking-wider block">{isKn ? 'ಮುಖ್ಯ ಅಪರಾಧ' : 'Top Crime'}</span>
                 <span className="text-[11px] font-semibold text-[var(--semantic-danger)] block mt-1 truncate">{activeStation.topCrimeType}</span>
+              </div>
+            </div>
+
+            {/* Additional Station Details */}
+            <div className="bg-[var(--surface-base)] p-4 rounded-[var(--radius-lg)] border border-[var(--border-default)]">
+              <h4 className="text-[10px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wider mb-3">Station Details</h4>
+              <div className="grid grid-cols-2 gap-y-3 gap-x-4">
+                <div>
+                  <span className="text-[9px] text-[var(--text-disabled)] uppercase tracking-wider block">Station House Officer</span>
+                  <span className="text-[11px] font-medium text-[var(--text-primary)] block mt-0.5">{activeStation.stationInspector}</span>
+                </div>
+                <div>
+                  <span className="text-[9px] text-[var(--text-disabled)] uppercase tracking-wider block">Emergency Contact</span>
+                  <span className="text-[11px] font-medium text-[var(--text-primary)] block mt-0.5">{activeStation.contactNumber}</span>
+                </div>
+                <div>
+                  <span className="text-[9px] text-[var(--text-disabled)] uppercase tracking-wider block">Active Personnel</span>
+                  <span className="text-[11px] font-medium text-[var(--text-primary)] block mt-0.5">{activeStation.officersCount} Officers</span>
+                </div>
+                <div>
+                  <span className="text-[9px] text-[var(--text-disabled)] uppercase tracking-wider block">Patrol Vehicles</span>
+                  <span className="text-[11px] font-medium text-[var(--text-primary)] block mt-0.5">{activeStation.vehicleCount} Units</span>
+                </div>
               </div>
             </div>
 
